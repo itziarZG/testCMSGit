@@ -56,7 +56,7 @@ test('the public build renders all comunicados and their detail routes', () => {
   for (const title of ['Primer comunicado', 'Publicar desde Pages CMS', 'Probar los límites']) {
     assert.ok(index.includes(title), `Missing comunicado on index: ${title}`);
   }
-  assert.ok(index.includes('/astro-pagescms-comunicados/comunicados/primer-comunicado/'));
+  assert.ok(index.includes('/testCMSGit/comunicados/primer-comunicado/'));
 
   const detail = readFileSync(
     path.join(root, 'dist/comunicados/primer-comunicado/index.html'),

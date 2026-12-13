@@ -1,6 +1,6 @@
 media:
   input: public/uploads
-  output: /astro-pagescms-comunicados/uploads
+  output: /testCMSGit/uploads
   maxsize: 2MB
 
 content:
