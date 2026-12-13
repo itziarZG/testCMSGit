@@ -1,0 +1,62 @@
+---
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = 'Astro and Pages CMS practice' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width" />
+    <meta name="description" content={description} />
+    <title>{title}</title>
+  </head>
+  <body>
+    <main>
+      <nav><a href={`${base}/`}>Comunicados</a></nav>
+      <slot />
+    </main>
+  </body>
+</html>
+
+<style is:global>
+  :root {
+    color: #172033;
+    background: #f6f7fb;
+    font-family: system-ui, sans-serif;
+  }
+
+  body {
+    margin: 0;
+  }
+
+  main {
+    box-sizing: border-box;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 3rem 1.25rem;
+  }
+
+  nav {
+    margin-bottom: 3rem;
+  }
+
+  a {
+    color: #3548b8;
+  }
+
+  article {
+    margin: 2rem 0;
+    padding-bottom: 2rem;
+    border-bottom: 1px solid #d9ddea;
+  }
+
+  time {
+    color: #59647a;
+  }
+</style>

@@ -1,0 +1,32 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+
+const comunicados = (await getCollection('comunicados')).sort(
+  (a, b) => b.data.fecha.getTime() - a.data.fecha.getTime(),
+);
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+---
+
+<Base title="Comunicados" description="Comunicados edited with Pages CMS">
+  <h1>Comunicados</h1>
+  <p>A minimal Astro collection ready to edit from Pages CMS.</p>
+
+  {
+    comunicados.map((comunicado) => (
+      <article>
+        <h2>
+          <a href={`${base}/comunicados/${comunicado.id}/`}>{comunicado.data.titulo}</a>
+        </h2>
+        <time datetime={comunicado.data.fecha.toISOString().slice(0, 10)}>
+          {dateFormatter.format(comunicado.data.fecha)}
+        </time>
+        <p>{comunicado.data.resumen}</p>
+      </article>
+    ))
+  }
+</Base>

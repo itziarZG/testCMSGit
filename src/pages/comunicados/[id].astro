@@ -1,0 +1,30 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+
+export async function getStaticPaths() {
+  const comunicados = await getCollection('comunicados');
+  return comunicados.map((comunicado) => ({
+    params: { id: comunicado.id },
+    props: { comunicado },
+  }));
+}
+
+const { comunicado } = Astro.props;
+const { Content } = await render(comunicado);
+const dateFormatter = new Intl.DateTimeFormat('en-GB', {
+  dateStyle: 'long',
+  timeZone: 'UTC',
+});
+---
+
+<Base title={comunicado.data.titulo} description={comunicado.data.resumen}>
+  <article>
+    <h1>{comunicado.data.titulo}</h1>
+    <time datetime={comunicado.data.fecha.toISOString().slice(0, 10)}>
+      {dateFormatter.format(comunicado.data.fecha)}
+    </time>
+    <p>{comunicado.data.resumen}</p>
+    <Content />
+  </article>
+</Base>
